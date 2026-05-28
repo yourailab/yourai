@@ -7,11 +7,11 @@
   
   <!-- SEO Optimization -->
   <title>SmartQR - 프리미엄 QR코드 생성기 & 실시간 스캐너</title>
-  <meta name="description" content="URL이나 텍스트 정보를 초고화질 QR코드로 손쉽게 변환하고, PC와 모바일 카메라를 통해 QR/바코드를 실시간 스캔 및 촬영 캡처하여 이력을 체계적으로 관리하세요.">
-  <meta name="keywords" content="SmartQR, QR코드, 바코드, QR코드 생성기, QR코드 스캔, QR 스캐너, 스마트QR, QR코드 다운로드, 바코드 스캔 기록">
+  <meta name="description" content="URL이나 텍스트 정보를 초고화질 QR코드로 손쉽게 변환하고, PC와 모바일 카메라를 통해 QR/바코드를 실시간 스캔 및 AI OCR 문자를 판독 대조하여 이력을 관리하세요.">
+  <meta name="keywords" content="SmartQR, QR코드, 바코드, QR코드 생성기, QR코드 스캔, QR 스캐너, 스마트QR, QR코드 다운로드, 바코드 스캔 기록, Tesseract.js, OCR, AI 문자인식">
   <meta name="author" content="SmartQR Team">
   <meta property="og:title" content="SmartQR - 프리미엄 QR코드 생성기 & 실시간 스캐너">
-  <meta property="og:description" content="간편한 생성, 실시간 카메라 스캔, 편리한 JPG 다운로드와 사진 저장 이력까지 모두 갖춘 반응형 SmartQR 웹 앱입니다.">
+  <meta property="og:description" content="간편한 생성, 실시간 카메라 스캔, AI OCR 이미지 문자 분석 및 영구 기록 대조까지 모두 갖춘 반응형 SmartQR 웹 앱입니다.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?q=80&w=600&auto=format&fit=crop">
   
@@ -28,6 +28,8 @@
   <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
   <!-- html5-qrcode for robust browser camera scanning -->
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <!-- Tesseract.js for robust in-browser AI OCR scanning -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
 </head>
 <body>
 
@@ -186,8 +188,8 @@
                 
                 <!-- View Introduction -->
                 <div class="view-intro" id="scanner-intro">
-                  <h2 class="main-title">스마트 실시간 QR/바코드 스캔</h2>
-                  <p class="main-subtitle">카메라로 QR/바코드를 비추면 즉시 촬영 사진을 보존하며 내용을 해독합니다.</p>
+                  <h2 class="main-title">스마트 실시간 QR/바코드 & AI OCR</h2>
+                  <p class="main-subtitle">QR/바코드를 스캔하는 즉시 AI OCR로 촬영 이미지 내 문자까지 판독 대조합니다.</p>
                 </div>
 
                 <!-- Camera Permission Request / Starter View -->
@@ -258,15 +260,15 @@
               </div>
             </div>
 
-            <!-- 3. History Logs View (New Section for scanned results & images) -->
+            <!-- 3. History Logs View -->
             <div class="tab-content" id="content-history">
               <div class="history-flow">
                 
                 <!-- View Introduction -->
                 <div class="view-intro flex-between-intro">
                   <div class="text-left-intro">
-                    <h2 class="main-title">스캔 & 사진 촬영 기록</h2>
-                    <p class="main-subtitle">스캔 당시에 자동으로 촬영된 원본 사진과 텍스트 이력 목록입니다.</p>
+                    <h2 class="main-title">스캔 & AI OCR 촬영 기록</h2>
+                    <p class="main-subtitle">스냅샷 사진, 바코드 해독값 및 AI OCR의 매치 비교 일지 목록입니다.</p>
                   </div>
                   <button class="btn btn-secondary btn-icon" id="btn-clear-history" aria-label="모든 스캔 기록 삭제">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
@@ -331,50 +333,94 @@
             <p>생성된 QR코드를 마우스 클릭(PC)하거나 손가락으로 터치(모바일)하시면 즉시 스마트폰이나 PC의 다운로드 디렉토리에 고해상도 JPG 파일로 저장됩니다.</p>
           </div>
           <div class="info-section">
-            <h4>📸 실시간 촬영 및 이력 보관</h4>
-            <p>카메라 스캔 모드에서 QR/바코드를 비추어 인식하면, <strong>인식된 찰나의 순간 카메라 사진이 자동으로 스냅샷 촬영</strong>되어 스마트폰 내부 기록창에 안전하게 사진 파일과 함께 보관됩니다.</p>
+            <h4>🧠 실시간 AI OCR 문자 판독 대조</h4>
+            <p>카메라 스캔 모드에서 QR/바코드를 인식하면 스냅샷 촬영과 동시에 **브라우저 탑재형 Tesseract.js AI OCR 엔진**이 현장 사진 속 활자들을 신속 분석하여 바코드 데이터와 상호 비교합니다.</p>
           </div>
           <div class="info-section">
-            <h4>🔍 기록 열람 및 확대</h4>
-            <p>[스캔 기록] 탭으로 이동하여 보존된 사진 썸네일을 터치하시면 <strong>풀스크린 라이트박스 뷰어로 사진이 깨끗하게 확대</strong>되며 촬영일시와 해독값을 정밀하게 추적할 수 있습니다.</p>
+            <h4>🟢 일치 / 불일치 정밀 판정</h4>
+            <p>분석 완료 후 두 데이터의 공백이나 특수 문자를 보정 대조하여 **🟢일치 또는 🔴불일치** 여부를 프리미엄 매칭 배지로 노출하며, 기록창에 영구 보존합니다.</p>
           </div>
           <div class="info-section warning">
-            <small>⚠️ 스캔 및 촬영 기능은 브라우저 보안 규정상 HTTPS 통신 환경이나 localhost 개발 환경에서만 활성화됩니다.</small>
+            <small>⚠️ 스캔 및 AI OCR 작동 기능은 브라우저 보안 규정상 HTTPS 통신 환경이나 localhost 개발 환경에서만 활성화됩니다.</small>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Scan Successful Dialog Alert (Hidden by default) -->
+    <!-- Scan Successful Dialog Alert & Comparison Panel (Updated with AI OCR) -->
     <div class="scan-result-overlay hidden" id="scan-result-modal">
       <div class="scan-result-card glass-card">
-        <div class="scan-icon-container">
-          <div class="check-circle-pulse"></div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
+        
+        <!-- 1. AI OCR Recognizing Loading Layer (Visible during scan computing) -->
+        <div class="ocr-progress-container" id="ocr-loading-layer">
+          <div class="ocr-spinner"></div>
+          <h4 class="ocr-progress-title">AI가 사진 속 활자를 판독 중입니다</h4>
+          <span class="ocr-progress-percentage" id="ocr-progress-num">0%</span>
+          <div class="ocr-progress-bar-track">
+            <div class="ocr-progress-bar-fill" id="ocr-progress-bar"></div>
+          </div>
+          <p class="ocr-progress-sub">인공지능 Tesseract OCR 엔진이 이미지 문자를 탐색 중입니다.</p>
         </div>
-        <h3 class="scan-result-title">QR/바코드 인식 및 촬영 성공!</h3>
-        <p class="scan-result-hint">스캔 성공과 함께 실시간 현장 사진이 함께 기록에 안전하게 저장되었습니다.</p>
-        <div class="scan-data-box" id="scan-result-data">
-          <!-- Text or URL goes here -->
-        </div>
-        <div class="scan-action-group">
-          <button class="btn btn-secondary" id="btn-copy-result">클립보드 복사</button>
-          <a href="#" class="btn btn-primary" id="btn-visit-url" target="_blank" rel="noopener noreferrer">
-            <span>사이트 접속</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
+
+        <!-- 2. Final OCR Comparison Outcome View (Starts hidden, displays after OCR finishes) -->
+        <div class="ocr-outcome-view hidden" id="ocr-outcome-box">
+          <div class="scan-icon-container">
+            <div class="check-circle-pulse"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-          </a>
+          </div>
+          
+          <h3 class="scan-result-title">QR/바코드 인식 & AI 분석 완료!</h3>
+          <p class="scan-result-hint">스냅샷 사진 내 텍스트 판독 결과와 스캔 내용의 대조 판정입니다.</p>
+
+          <!-- Neon Match Status Badge -->
+          <div class="match-badge-container">
+            <span class="match-badge status-match" id="scan-match-badge">일치</span>
+          </div>
+
+          <!-- Dual Grid Comparison Columns -->
+          <div class="ocr-comparison-wrapper">
+            <!-- Thumbnail preview card -->
+            <div class="comparison-card thumb-area">
+              <span class="card-label">📸 현장 촬영 스냅샷</span>
+              <div class="comparison-thumb">
+                <img src="" id="scan-result-thumb" alt="현장 촬영 스냅샷">
+              </div>
+            </div>
+            
+            <!-- Value text comparison cards -->
+            <div class="comparison-details-grid">
+              <div class="comparison-card">
+                <span class="card-label">🔍 바코드 스캔 내용</span>
+                <div class="card-value" id="scan-result-barcode-data">-</div>
+              </div>
+              <div class="comparison-card">
+                <span class="card-label">🧠 AI OCR 분석 내용</span>
+                <div class="card-value ocr-result" id="scan-result-ocr-data">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialog Actions Group -->
+          <div class="scan-action-group">
+            <button class="btn btn-secondary" id="btn-copy-result">결과값 복사</button>
+            <a href="#" class="btn btn-primary" id="btn-visit-url" target="_blank" rel="noopener noreferrer">
+              <span>사이트 접속</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+          <button class="btn btn-tertiary" id="btn-scan-again">다시 스캔하기</button>
         </div>
-        <button class="btn btn-tertiary" id="btn-scan-again">다시 스캔하기</button>
+
       </div>
     </div>
 
-    <!-- Photo Lightbox Expansion View Modal (Hidden by default) -->
+    <!-- Photo Lightbox Expansion View Modal -->
     <div class="modal-backdrop lightbox-backdrop hidden" id="lightbox-modal">
       <div class="lightbox-wrapper">
         <button class="modal-close-btn lightbox-close-btn" id="btn-close-lightbox" aria-label="확대 닫기">
@@ -387,8 +433,20 @@
           <img src="" id="lightbox-expanded-img" alt="확대 촬영 사진">
         </div>
         <div class="lightbox-meta">
-          <span class="lightbox-date" id="lightbox-meta-date">2026-05-27 12:00:00</span>
-          <p class="lightbox-data" id="lightbox-meta-data">QR Scan data description details...</p>
+          <div class="lightbox-header-row">
+            <span class="lightbox-date" id="lightbox-meta-date">2026-05-27 12:00:00</span>
+            <span class="match-badge status-match" id="lightbox-meta-badge">일치</span>
+          </div>
+          <div class="lightbox-details-grid">
+            <div class="lightbox-detail-box">
+              <span class="detail-title">🔍 바코드 값</span>
+              <p class="lightbox-data" id="lightbox-meta-barcode">Barcode value...</p>
+            </div>
+            <div class="lightbox-detail-box">
+              <span class="detail-title">🧠 AI OCR 판독</span>
+              <p class="lightbox-data ocr-detail" id="lightbox-meta-ocr">OCR value...</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

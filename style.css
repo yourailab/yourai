@@ -257,7 +257,7 @@ body {
   margin: 0 auto;
 }
 
-/* Mode Tabs Selector - Updated for 3 Tabs */
+/* Mode Tabs Selector */
 .tabs-container {
   display: flex;
   background: rgba(255, 255, 255, 0.03);
@@ -273,7 +273,7 @@ body {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc(33.333% - 5px); /* Changed from 50% for 3 tabs */
+  width: calc(33.333% - 5px);
   background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
   border-radius: calc(var(--border-radius-md) - 4px);
   box-shadow: 0 4px 15px rgba(79, 70, 229, 0.35);
@@ -514,7 +514,7 @@ body {
   transform: translateX(4px);
 }
 
-/* Secondary Button (Reset / Info action) */
+/* Secondary Button (Reset) */
 .btn-secondary {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--glass-border);
@@ -898,7 +898,7 @@ body {
 }
 
 /* ==========================================================================
-   3. Scanned Logs History Layout (New Requirement 1, 2 & 3)
+   3. Scanned Logs History Layout (Requirement 1, 2 & 3)
    ========================================================================== */
 .history-flow {
   width: 100%;
@@ -1010,7 +1010,7 @@ body {
 /* Log descriptions metadata */
 .history-details {
   flex: 1;
-  min-width: 0; /* allows word truncation correctly */
+  min-width: 0; 
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -1020,6 +1020,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .history-date {
@@ -1123,6 +1124,236 @@ body {
 }
 
 /* ==========================================================================
+   4. Tesseract AI OCR Progress Components (New Requirement)
+   ========================================================================== */
+.ocr-progress-container {
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem 0;
+  animation: pulse-opac 1.5s infinite alternate ease-in-out;
+}
+
+.ocr-progress-container.hidden {
+  display: none !important;
+}
+
+@keyframes pulse-opac {
+  0% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+.ocr-spinner {
+  width: 56px;
+  height: 56px;
+  border: 3.5px solid rgba(14, 165, 233, 0.1);
+  border-top-color: var(--accent-light);
+  border-radius: 50%;
+  animation: spin-normal 1s linear infinite;
+  margin: 0 auto 1.5rem auto;
+  box-shadow: 0 0 20px -2px var(--accent-glow);
+}
+
+@keyframes spin-normal {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ocr-progress-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.ocr-progress-percentage {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 30%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  font-family: monospace;
+  text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.ocr-progress-bar-track {
+  height: 6px;
+  width: 100%;
+  max-width: 280px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 1.25rem auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.ocr-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 0 8px var(--accent-light);
+  border-radius: 10px;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ocr-progress-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   5. AI OCR Dual Cards Comparison & Badges (New Requirement)
+   ========================================================================== */
+.ocr-outcome-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ocr-outcome-view.hidden {
+  display: none !important;
+}
+
+/* Match/Mismatch Badges */
+.match-badge-container {
+  margin: 0.25rem 0 1.25rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.6rem;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  border-style: solid;
+  border-width: 1.5px;
+  transition: var(--transition-elastic);
+  animation: pop-bounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pop-bounce {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.match-badge.status-match {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: var(--success);
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.15);
+}
+
+.match-badge.status-mismatch {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--danger);
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.15);
+}
+
+/* Micro badges for logs listing */
+.match-badge-mini {
+  font-size: 0.68rem !important;
+  padding: 0.15rem 0.6rem !important;
+  border-width: 1px !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0px !important;
+  display: inline-flex !important;
+}
+
+/* Grid layout comparing Scanner vs AI OCR */
+.ocr-comparison-wrapper {
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 1.25rem 0 2rem 0;
+  text-align: left;
+}
+
+.comparison-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 11, 16, 0.55);
+  border: 1px solid var(--glass-border);
+  padding: 1.1rem;
+  border-radius: var(--border-radius-sm);
+  gap: 0.6rem;
+}
+
+.comparison-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1.35;
+  min-width: 0;
+}
+
+.comparison-card.thumb-area {
+  max-width: 170px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.comparison-thumb {
+  width: 130px;
+  height: 130px;
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #000;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.comparison-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-all;
+  min-height: 44px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.card-value.ocr-result {
+  color: var(--accent-light);
+  font-weight: 600;
+  font-family: monospace;
+  font-size: 0.86rem;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
    Modals & Popups (Requirement 3: Redirect result modal)
    ========================================================================== */
 
@@ -1162,7 +1393,7 @@ body {
 .modal-content,
 .scan-result-card {
   width: 100%;
-  max-width: 480px;
+  max-width: 520px; /* Slightly wider to comfort comparative card structures */
   padding: 2.5rem;
   position: relative;
   transform: scale(0.9) translateY(20px);
@@ -1262,6 +1493,11 @@ body {
   animation: pulse-ring 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
 .scan-icon-container svg {
   width: 28px;
   height: 28px;
@@ -1278,23 +1514,6 @@ body {
   font-size: 0.88rem;
   color: var(--text-secondary);
   margin-bottom: 1.25rem;
-}
-
-.scan-data-box {
-  width: 100%;
-  background: rgba(10, 11, 16, 0.7);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--border-radius-sm);
-  padding: 1rem;
-  font-size: 0.95rem;
-  font-family: var(--font-main);
-  color: var(--text-primary);
-  word-break: break-all;
-  max-height: 120px;
-  overflow-y: auto;
-  margin-bottom: 1.75rem;
-  font-weight: 500;
-  text-align: left;
 }
 
 .scan-action-group {
@@ -1323,7 +1542,7 @@ body {
 }
 
 /* ==========================================================================
-   4. High Tech Lightbox Image Overlay (New Requirement 3: Modal Expand)
+   6. High Tech Lightbox Image Overlay (Requirement 3: Modal Expand)
    ========================================================================== */
 .lightbox-backdrop {
   background: rgba(10, 11, 16, 0.96);
@@ -1342,7 +1561,7 @@ body {
   justify-content: center;
   width: 100%;
   height: 100%;
-  max-width: 600px;
+  max-width: 620px;
   padding: 2rem;
 }
 
@@ -1366,7 +1585,7 @@ body {
 
 .lightbox-image-container {
   width: 100%;
-  max-height: 60vh;
+  max-height: 52vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1381,7 +1600,7 @@ body {
 
 .lightbox-image-container img {
   max-width: 100%;
-  max-height: 60vh;
+  max-height: 52vh;
   object-fit: contain;
   display: block;
 }
@@ -1397,32 +1616,66 @@ body {
 }
 
 .lightbox-meta {
-  margin-top: 2rem;
-  text-align: center;
+  margin-top: 1.5rem;
   width: 100%;
+  text-align: left;
+}
+
+.lightbox-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-bottom: 0.5rem;
 }
 
 .lightbox-date {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent-light);
+  color: var(--text-secondary);
   letter-spacing: 1px;
-  display: block;
-  margin-bottom: 0.6rem;
+}
+
+/* Lightbox comparison grids */
+.lightbox-details-grid {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.lightbox-detail-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detail-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .lightbox-data {
-  font-size: 1.05rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--text-primary);
   word-break: break-all;
-  line-height: 1.5;
+  line-height: 1.4;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--glass-border);
-  padding: 0.85rem 1.25rem;
-  border-radius: var(--border-radius-sm);
-  max-height: 100px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  max-height: 70px;
   overflow-y: auto;
+}
+
+.lightbox-data.ocr-detail {
+  color: var(--accent-light);
+  font-family: monospace;
 }
 
 /* ==========================================================================
@@ -1517,7 +1770,7 @@ body {
 
   .tab-btn {
     padding: 0.75rem 0.2rem;
-    font-size: 0.8rem; /* Shrink to fit 3 tabs */
+    font-size: 0.8rem; 
     gap: 0.3rem;
   }
 
@@ -1614,6 +1867,35 @@ body {
 
   .history-text {
     font-size: 0.85rem;
+  }
+
+  /* Comparison details responsive layout updates */
+  .ocr-comparison-wrapper {
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .comparison-card.thumb-area {
+    max-width: 100%;
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .comparison-thumb {
+    width: 100%;
+    max-width: 220px;
+    height: 120px;
+  }
+
+  .comparison-details-grid {
+    width: 100%;
+  }
+
+  /* Lightbox responsive details grid */
+  .lightbox-details-grid {
+    flex-direction: column;
+    gap: 0.6rem;
   }
 
   /* Modal responsive adjustments */
